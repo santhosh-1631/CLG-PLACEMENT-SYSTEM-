@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIT Placement Portal // Training &amp; Placement Cell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="hud-nav">
+    <div class="container hud-nav-inner">
+      <a href="/" class="brand">
+        <div class="brand-mark">RIT</div>
+        <div class="brand-text">
+          <strong>RIT PLACEMENT PORTAL</strong>
+          <span>TRAINING &amp; PLACEMENT CELL // AY 2026</span>
+        </div>
+      </a>
+      <!-- Top-right intentionally shows institutional drive status only; users are routed on login -->
+      <div class="nav-links">
+        <span class="status-pill"><span class="status-dot"></span> RIT PLACEMENT DRIVE LIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Live Animated Campus Placement Ticker -->
+    <div class="live-ticker-bar reveal">
+      <span class="live-ticker-label"><span class="status-dot"></span> LIVE FEED</span>
+      <div id="liveTickerText" class="live-ticker-text">Loading RIT campus placement telemetry...</div>
+    </div>
+
+    <!-- Unified Hero & Email-Routed Login -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="reveal reveal-delay-1">
+          <div class="eyebrow">RIT INSTITUTIONAL CAREER &amp; RECRUITMENT GATEWAY</div>
+          <h1>
+            Welcome to the <span class="gradient-text">RIT Placement Portal</span>.
+          </h1>
+          <p>
+            Sign in with your institutional RIT email address. Students are automatically redirected to the Student Career
+            &amp; Resume Portal, while verified Admin and Staff (with the Admin Secret Key) are routed to the Placement Cell Console.
+          </p>
+
+          <!-- Unified Email-Routed Login Card -->
+          <div class="glass-card glass-card-highlight" id="unifiedLoginBox">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+              <div>
+                <h3 style="margin:0;">Institutional Sign In</h3>
+                <span style="font-size:0.83rem; color:var(--text-secondary);">Auto-redirects to Student or Admin Console upon login</span>
+              </div>
+              <span id="detectedRoleBadge" class="badge badge-cyan">ENTER @RIT.EDU EMAIL</span>
+            </div>
+
+            <div id="unifiedAuthAlert" class="alert alert-error hidden"></div>
+
+            <form id="unifiedLoginForm">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="uniEmail">RIT Email Address</label>
+                  <input id="uniEmail" type="email" required placeholder="name@rit.edu" />
+                </div>
+                <div class="form-field">
+                  <label for="uniPassword">Password</label>
+                  <input id="uniPassword" type="password" required placeholder="••••••••" />
+                </div>
+              </div>
+
+              <div id="adminSecretWrap" class="secret-reveal-box hidden" style="margin-top:12px;">
+                <label for="uniAdminSecret" style="color:var(--indigo); display:block; margin-bottom:6px;">
+                  Admin / Staff Secret Key (Required for Placement Cell Console)
+                </label>
+                <input id="uniAdminSecret" type="password" placeholder="Enter RIT Admin Secret (e.g. RIT-ADMIN-2026)" />
+              </div>
+
+              <div class="turnstile-box">
+                <div class="turnstile-caption">
+                  <span>HUMAN VERIFICATION (CLOUDFLARE TURNSTILE)</span>
+                  <span id="uniTurnstileStatus">Loading...</span>
+                </div>
+                <div id="uniTurnstileWidget"></div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px;">
+                <button type="submit" class="btn btn-primary" style="flex:1; min-width:190px;">Sign In &amp; Redirect &rarr;</button>
+                <button type="button" id="openOtpRegBtn" class="btn btn-ghost btn-sm">New Student? Verify @rit.edu</button>
+              </div>
+
+              <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-light);">
+                <div style="font-size:0.74rem; font-family:var(--font-mono); color:var(--text-muted); margin-bottom:8px;">
+                  QUICK DEMO FILL (Email Determines Portal Destination)
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-ghost btn-sm uni-demo-btn" data-email="aarav.sharma@rit.edu" data-pass="student123">Student (aarav.sharma@rit.edu)</button>
+                  <button type="button" class="btn btn-ghost btn-sm uni-demo-btn" data-email="admin@rit.edu" data-pass="admin123" data-secret="RIT-ADMIN-2026">Admin (admin@rit.edu)</button>
+                  <button type="button" class="btn btn-ghost btn-sm uni-demo-btn" data-email="staff@rit.edu" data-pass="staff123" data-secret="RIT-ADMIN-2026">Staff (staff@rit.edu)</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Last Year Placement Hero Telemetry -->
+        <div class="glass-card glass-card-highlight ring-panel reveal reveal-delay-2">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="badge badge-cyan">RIT LAST YEAR PLACEMENT RECORD</span>
+            <span id="academicYearBadge" style="font-family:var(--font-mono); font-size:0.76rem; color:var(--text-muted);">AY 2025-2026</span>
+          </div>
+
+          <div class="ring-wrap">
+            <div class="ring-svg-box">
+              <svg class="ring-svg" viewBox="0 0 150 150">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1d4ed8" />
+                    <stop offset="100%" stop-color="#0f766e" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="75" cy="75" r="65"></circle>
+                <circle id="placementRing" class="ring-progress" cx="75" cy="75" r="65"></circle>
+              </svg>
+              <div class="ring-center">
+                <strong id="placementPctVal">0.0%</strong>
+                <span>Placed</span>
+              </div>
+            </div>
+
+            <div style="flex:1; min-width:190px; display:flex; flex-direction:column; gap:12px;">
+              <div>
+                <div class="kpi-label">Highest Package (RIT)</div>
+                <div style="font-size:1.72rem; font-weight:700; font-family:var(--font-mono); color:var(--primary);">
+                  <span id="highestLpaHero">0.0</span> LPA
+                </div>
+                <div id="highestPkgCompany" style="font-size:0.82rem; color:var(--text-secondary);">NVIDIA Quantum Systems</div>
+              </div>
+              <div style="border-top:1px solid var(--border-light); padding-top:10px;">
+                <div class="kpi-label">Average Package (RIT)</div>
+                <div style="font-size:1.45rem; font-weight:700; font-family:var(--font-mono); color:var(--navy);">
+                  <span id="averageLpaHero">0.0</span> LPA
+                </div>
+                <div style="font-size:0.82rem; color:var(--emerald); font-weight:600;">+13.5% YoY Campus Uplift</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-top:12px; border-top:1px solid var(--border-light); font-family:var(--font-mono); font-size:0.79rem; color:var(--text-secondary);">
+            <span>Active Vacancies: <strong id="liveVacancies" style="color:var(--primary);">--</strong></span>
+            <span>Open Slots: <strong id="liveSlots" style="color:var(--primary);">--</strong></span>
+            <span>Placed Cohort: <strong id="placedRatio" style="color:var(--navy);">--</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Placement KPIs -->
+    <section class="section reveal reveal-delay-2">
+      <div class="section-header">
+        <div>
+          <h2>RIT Placement Performance &amp; Analytics</h2>
+          <p>Verified campus recruitment outcomes with live animated telemetry.</p>
+        </div>
+        <span class="badge badge-emerald">AUDITED RIT PLACEMENT CELL DATA</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="glass-card kpi-card">
+          <div class="kpi-label">Placement Percentage</div>
+          <div class="kpi-value"><span id="kpiPct">0.0</span>%</div>
+          <div class="kpi-sub">318 / 335 eligible RIT graduates</div>
+        </div>
+        <div class="glass-card kpi-card">
+          <div class="kpi-label">Highest Package</div>
+          <div class="kpi-value"><span id="kpiHighest">0.0</span> LPA</div>
+          <div class="kpi-sub">Top Core &amp; Software Offer</div>
+        </div>
+        <div class="glass-card kpi-card">
+          <div class="kpi-label">Average Package</div>
+          <div class="kpi-value"><span id="kpiAverage">0.0</span> LPA</div>
+          <div class="kpi-sub">Median: <span id="kpiMedian">10.4</span> LPA</div>
+        </div>
+        <div class="glass-card kpi-card">
+          <div class="kpi-label">Total Offers &amp; Recruiters</div>
+          <div class="kpi-value"><span id="kpiOffers">0</span></div>
+          <div class="kpi-sub"><span id="kpiCompanies">74</span> Hiring Partner Companies</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <div>
+              <h3 style="margin:0;">Department-Wise Placement &amp; Avg LPA</h3>
+              <p style="margin:2px 0 0; font-size:0.85rem; color:var(--text-secondary);">RIT departmental conversion rates from last year drive</p>
+            </div>
+            <span class="badge badge-cyan">LIVE ANIMATED BARS</span>
+          </div>
+          <div id="branchBarsContainer"></div>
+        </div>
+
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <div>
+              <h3 style="margin:0;">4-Year Placement Trajectory</h3>
+              <p style="margin:2px 0 0; font-size:0.85rem; color:var(--text-secondary);">Placement % &amp; Average LPA growth at RIT</p>
+            </div>
+            <span class="badge badge-violet">2022 &rarr; 2025</span>
+          </div>
+          <svg id="trendSvg" class="trend-svg" viewBox="0 0 420 200"></svg>
+          <div id="trendLegend" style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-family:var(--font-mono); font-size:0.75rem; color:var(--text-secondary); margin-top:6px;"></div>
+        </div>
+      </div>
+
+      <div class="marquee-box">
+        <div id="recruiterMarquee" class="marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- Live Job Vacancies Preview -->
+    <section class="section reveal reveal-delay-3">
+      <div class="section-header">
+        <div>
+          <h2>Active RIT Campus Job Vacancies</h2>
+          <p>Inspect qualifications, slot counts, requirements, and company–RIT recruiting track records.</p>
+        </div>
+        <button id="scrollToLoginBtn" type="button" class="btn btn-primary btn-sm">Sign In to Apply &uarr;</button>
+      </div>
+      <div id="publicJobsGrid" class="jobs-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    RIT Training &amp; Placement Cell &bull; Unified Institutional Career Gateway
+  </footer>
+
+  <script src="/js/turnstile.js"></script>
+  <script src="/js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "futuristic-college-placement-portal",
+  "version": "1.0.0",
+  "description": "Futuristic College Placement System with separate Admin and Student web login sessions, job vacancy management, resume builder, eligibility inspection, and animated placement analytics.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.test.js"
+  },
+  "keywords": ["college", "placement", "portal", "resume", "admin", "student"],
+  "license": "MIT"
+}

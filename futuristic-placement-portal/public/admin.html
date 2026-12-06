@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin &amp; Staff Console // RIT Placement Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="hud-nav">
+    <div class="container hud-nav-inner">
+      <a href="/" class="brand">
+        <div class="brand-mark">RIT</div>
+        <div class="brand-text">
+          <strong>RIT PLACEMENT PORTAL</strong>
+          <span>ADMIN &amp; STAFF PLACEMENT CONSOLE</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="btn btn-nav-ghost btn-sm">&larr; RIT Home</a>
+        <div id="adminSessionBar" class="hidden" style="display:flex; align-items:center; gap:10px;">
+          <span class="status-pill"><span class="status-dot"></span> <span id="navAdminName">Admin</span></span>
+          <button id="adminLogoutBtn" class="btn btn-rose btn-sm" type="button">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ADMIN / STAFF AUTH VIEW -->
+  <section id="adminAuthView" class="auth-wrapper">
+    <div class="glass-card glass-card-highlight auth-card reveal">
+      <span class="badge badge-violet" style="margin-bottom:10px;">RIT ADMIN / STAFF PROTECTED SESSION</span>
+      <h2 style="margin:0 0 6px;">RIT Admin &amp; Staff Login</h2>
+      <p style="margin:0 0 18px; color:var(--text-secondary); font-size:0.9rem;">
+        Restricted Placement Cell access. Requires your RIT Admin/Staff email, password, and the institutional Admin Secret Key.
+      </p>
+
+      <div id="adminAuthAlert" class="alert alert-error hidden"></div>
+
+      <form id="adminLoginForm">
+        <div class="form-field" style="margin-bottom:12px;">
+          <label for="admEmail">Admin / Staff Email</label>
+          <input id="admEmail" type="email" required placeholder="admin@rit.edu" />
+        </div>
+        <div class="form-field" style="margin-bottom:12px;">
+          <label for="admPassword">Password</label>
+          <input id="admPassword" type="password" required placeholder="••••••••" />
+        </div>
+        <div class="form-field" style="margin-bottom:16px;">
+          <label for="admSecret">Admin Secret Key</label>
+          <input id="admSecret" type="password" required placeholder="Enter RIT Admin Secret (RIT-ADMIN-2026)" />
+        </div>
+        <div class="turnstile-box">
+          <div class="turnstile-caption">
+            <span>HUMAN VERIFICATION (CLOUDFLARE TURNSTILE)</span>
+            <span id="admTurnstileStatus">Loading...</span>
+          </div>
+          <div id="admTurnstileWidget"></div>
+        </div>
+        <button type="submit" class="btn btn-indigo" style="width:100%;">Authenticate Admin / Staff Session &rarr;</button>
+
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-light);">
+          <div style="font-size:0.74rem; font-family:var(--font-mono); color:var(--text-muted); margin-bottom:8px;">DEMO PLACEMENT CELL CREDENTIALS (Secret: RIT-ADMIN-2026)</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="demoAdminFillBtn" class="btn btn-ghost btn-sm">Fill Full Admin (admin@rit.edu)</button>
+            <button type="button" id="demoStaffFillBtn" class="btn btn-ghost btn-sm">Fill Staff CSE (staff@rit.edu)</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ADMIN DASHBOARD VIEW -->
+  <main id="adminDashboard" class="container section hidden">
+    <div class="glass-card glass-card-highlight" style="margin-bottom:22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+      <div>
+        <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--primary); font-weight:600;" id="admHeaderRole">RIT PLACEMENT CELL</div>
+        <h2 style="margin:4px 0 2px;" id="admHeaderName">Dr. Elena Vance</h2>
+        <div style="font-size:0.88rem; color:var(--text-secondary);" id="admScopeNote">Manage job slots, inspect uploaded student resumes, and manage drive pipelines.</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="badge badge-violet" id="admRoleBadge">ADMIN</span>
+        <span class="badge badge-cyan" id="admOpenJobsBadge">0 Open Jobs</span>
+        <span class="badge badge-amber" id="admPendingBadge">0 Pending</span>
+        <span class="badge badge-emerald" id="admEligibleBadge">0 Eligible</span>
+      </div>
+    </div>
+
+    <div class="portal-tabs">
+      <button class="portal-tab-btn admin-active" data-tab="adminInspectTab" type="button">1. Resumes, Eligibility &amp; Pipeline</button>
+      <button class="portal-tab-btn" data-tab="adminJobsTab" type="button">2. Post &amp; Manage Drives</button>
+      <button class="portal-tab-btn" data-tab="adminSlotsTab" type="button">3. Interview Slot Scheduler</button>
+      <button class="portal-tab-btn" data-tab="adminAuditTab" type="button">4. Audit Logs &amp; CSV Reports</button>
+      <button class="portal-tab-btn" id="tabBtnStaffAdmin" data-tab="adminStaffTab" type="button">5. Staff &amp; Security (Admin)</button>
+      <button class="portal-tab-btn" data-tab="adminStudentsTab" type="button">6. Student Directory</button>
+    </div>
+
+    <!-- TAB 1: RESUME INSPECTION, ELIGIBILITY & PIPELINE -->
+    <section id="adminInspectTab" class="tab-panel">
+      <div class="glass-card" style="margin-bottom:18px; display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+        <div style="flex:1; min-width:220px;">
+          <label for="filterAppJob" style="display:block; margin-bottom:4px;">Filter by Job Vacancy</label>
+          <select id="filterAppJob">
+            <option value="ALL">All Job Vacancies</option>
+          </select>
+        </div>
+        <div style="min-width:190px;">
+          <label for="filterAppStatus" style="display:block; margin-bottom:4px;">Filter by Eligibility</label>
+          <select id="filterAppStatus">
+            <option value="ALL">All Statuses</option>
+            <option value="Pending Inspection">Pending Inspection</option>
+            <option value="Eligible">Eligible</option>
+            <option value="Not Eligible">Not Eligible</option>
+          </select>
+        </div>
+        <div style="align-self:flex-end;">
+          <button type="button" id="refreshAdminBtn" class="btn btn-ghost btn-sm">Refresh Queue</button>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div id="adminAppsTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: POST & MANAGE JOB VACANCIES -->
+    <section id="adminJobsTab" class="tab-panel hidden">
+      <div class="charts-grid" style="grid-template-columns: 1fr 1fr; margin-top:0;">
+        <form id="postJobForm" class="glass-card">
+          <h3 style="margin:0 0 6px;">Post New Job Vacancy</h3>
+          <p style="margin:0 0 16px; font-size:0.86rem; color:var(--text-secondary);">Define qualification, slot count, cutoffs, requirements, and RIT company relationship stats.</p>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="jCompany">Company Name</label>
+              <input id="jCompany" required placeholder="e.g. Google DeepMind" />
+            </div>
+            <div class="form-field">
+              <label for="jTitle">Job Role / Title</label>
+              <input id="jTitle" required placeholder="e.g. Software Engineer" />
+            </div>
+            <div class="form-field">
+              <label for="jPackage">Package (LPA)</label>
+              <input id="jPackage" type="number" step="0.1" min="1" required placeholder="24.5" />
+            </div>
+            <div class="form-field">
+              <label for="jSlots">Number of Slots</label>
+              <input id="jSlots" type="number" min="1" required placeholder="10" />
+            </div>
+            <div class="form-field full">
+              <label for="jQual">Qualification Summary</label>
+              <input id="jQual" required placeholder="e.g. B.Tech CSE / AI & DS / IT" />
+            </div>
+            <div class="form-field">
+              <label for="jBranches">Allowed Branches (comma-separated)</label>
+              <input id="jBranches" value="CSE, AI & DS, IT" />
+            </div>
+            <div class="form-field">
+              <label for="jMinCgpa">Minimum CGPA</label>
+              <input id="jMinCgpa" type="number" step="0.1" min="0" max="10" value="7.5" required />
+            </div>
+            <div class="form-field">
+              <label for="jMaxBacklogs">Max Allowed Backlogs</label>
+              <input id="jMaxBacklogs" type="number" min="0" max="10" value="0" required />
+            </div>
+            <div class="form-field">
+              <label for="jLocation">Work Location</label>
+              <input id="jLocation" value="Bengaluru (Hybrid)" />
+            </div>
+            <div class="form-field full">
+              <label for="jDeadline">Application Deadline</label>
+              <input id="jDeadline" type="date" value="2027-01-15" />
+            </div>
+            <div class="form-field full">
+              <label for="jRequirements">Technical Requirements (comma-separated)</label>
+              <input id="jRequirements" required placeholder="Python, TypeScript, System Design, DSA, SQL" />
+            </div>
+            <div class="form-field full">
+              <label for="jDescription">Role Description</label>
+              <textarea id="jDescription" placeholder="Key responsibilities and interview rounds..."></textarea>
+            </div>
+
+            <!-- Company-College Relationship Fields -->
+            <div class="form-field full" style="border-top:1px solid var(--border-light); padding-top:10px; margin-top:4px;">
+              <strong style="font-size:0.88rem; color:var(--navy);">RIT &times; Company Relationship Details (Shown to Students Applying)</strong>
+            </div>
+            <div class="form-field">
+              <label for="jRelHigh">Highest Salary Pick at RIT (LPA)</label>
+              <input id="jRelHigh" type="number" step="0.1" placeholder="e.g. 38.0" />
+            </div>
+            <div class="form-field">
+              <label for="jRelAvg">Average LPA with RIT</label>
+              <input id="jRelAvg" type="number" step="0.1" placeholder="e.g. 24.0" />
+            </div>
+            <div class="form-field">
+              <label for="jRelPct">Recruiting Percentage (%)</label>
+              <input id="jRelPct" type="number" step="0.1" placeholder="e.g. 19.5" />
+            </div>
+            <div class="form-field">
+              <label for="jRelSince">Partner Since Year</label>
+              <input id="jRelSince" type="number" value="2021" />
+            </div>
+            <div class="form-field full">
+              <label for="jRelRec">Placement Cell Recommendation for Applicants</label>
+              <input id="jRelRec" placeholder="e.g. Highlight system design & production projects." />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-indigo" style="width:100%; margin-top:16px;">Publish Job Vacancy to RIT Portal &rarr;</button>
+        </form>
+
+        <div class="glass-card">
+          <h3 style="margin:0 0 14px;">Published RIT Campus Vacancies</h3>
+          <div id="adminJobsList" style="display:flex; flex-direction:column; gap:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INTERVIEW SLOT SCHEDULER -->
+    <section id="adminSlotsTab" class="tab-panel hidden">
+      <div class="charts-grid" style="grid-template-columns: 0.85fr 1.15fr; margin-top:0;">
+        <form id="createSlotForm" class="glass-card">
+          <h3 style="margin:0 0 6px;">Create Interview Time Slot</h3>
+          <p style="margin:0 0 14px; font-size:0.86rem; color:var(--text-secondary);">Eligible students can book these slots without overlapping interviews.</p>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label for="slotJobId">Job Vacancy</label>
+            <select id="slotJobId" required></select>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="slotDate">Interview Date</label>
+              <input id="slotDate" type="date" value="2026-12-28" required />
+            </div>
+            <div class="form-field">
+              <label for="slotCapacity">Slot Capacity</label>
+              <input id="slotCapacity" type="number" min="1" value="4" required />
+            </div>
+          </div>
+          <div class="form-field" style="margin-top:12px;">
+            <label for="slotTime">Time Window</label>
+            <input id="slotTime" required placeholder="e.g. 03:00 PM - 03:45 PM" />
+          </div>
+          <div class="form-field" style="margin-top:12px; margin-bottom:16px;">
+            <label for="slotVenue">Room / Meeting Link</label>
+            <input id="slotVenue" required placeholder="RIT Placement Wing — Room 204" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Publish Interview Slot &rarr;</button>
+        </form>
+
+        <div class="glass-card">
+          <h3 style="margin:0 0 14px;">Scheduled Interview Slots</h3>
+          <div id="adminSlotsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: AUDIT LOGS & CSV REPORTS -->
+    <section id="adminAuditTab" class="tab-panel hidden">
+      <div class="glass-card" style="margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h3 style="margin:0;">Exportable RIT Placement Reports</h3>
+          <p style="margin:2px 0 0; font-size:0.86rem; color:var(--text-secondary);">Download verified CSV shortlists for recruiters and annual NAAC/NBA placement summaries.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a id="exportShortlistCsvBtn" href="/api/admin/reports/export?type=shortlist" class="btn btn-primary btn-sm">Export Candidate Shortlist (CSV)</a>
+          <a href="/api/admin/reports/export?type=placement-summary" class="btn btn-ghost btn-sm">Export Annual Summary (CSV)</a>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="margin:0;">Immutable Placement Audit Trail</h3>
+          <span class="badge badge-cyan" id="auditCountBadge">0 Events</span>
+        </div>
+        <div id="auditLogsWrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STAFF & SECURITY (FULL ADMIN ONLY) -->
+    <section id="adminStaffTab" class="tab-panel hidden">
+      <div class="charts-grid" style="grid-template-columns: 0.9fr 1.1fr; margin-top:0;">
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <form id="addStaffForm" class="glass-card">
+            <h3 style="margin:0 0 6px;">Add Staff Coordinator / Admin</h3>
+            <p style="margin:0 0 14px; font-size:0.85rem; color:var(--text-secondary);">Assign department-scoped Staff Coordinators or full Placement Admins.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="stName">Full Name</label>
+                <input id="stName" required placeholder="Prof. Anita Rao" />
+              </div>
+              <div class="form-field">
+                <label for="stEmail">RIT Email</label>
+                <input id="stEmail" type="email" required placeholder="anita.ece@rit.edu" />
+              </div>
+              <div class="form-field">
+                <label for="stRole">Role</label>
+                <select id="stRole">
+                  <option value="staff">Staff Coordinator (Dept Scoped)</option>
+                  <option value="admin">Full Admin</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="stDept">Department Scope</label>
+                <select id="stDept">
+                  <option value="CSE">CSE</option>
+                  <option value="AI & DS">AI &amp; DS</option>
+                  <option value="IT">IT</option>
+                  <option value="ECE">ECE</option>
+                  <option value="MECH">MECH</option>
+                  <option value="ALL">ALL Departments</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label for="stPassword">Initial Password</label>
+                <input id="stPassword" type="password" minlength="4" required placeholder="Min 4 chars" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-indigo" style="width:100%; margin-top:14px;">Create Staff Account &rarr;</button>
+          </form>
+
+          <form id="rotateSecretForm" class="glass-card">
+            <h3 style="margin:0 0 6px;">Institutional Admin Secret Key</h3>
+            <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-secondary);">Current Secret: <code id="currentSecretDisplay">••••••••</code></p>
+            <div class="form-field" style="margin-bottom:12px;">
+              <label for="newAdminSecret">Rotate Admin Secret Key (min 6 chars)</label>
+              <input id="newAdminSecret" minlength="6" required placeholder="Enter new Admin Secret Key" />
+            </div>
+            <button type="submit" class="btn btn-ghost btn-sm">Update Admin Secret</button>
+          </form>
+        </div>
+
+        <div class="glass-card">
+          <h3 style="margin:0 0 14px;">Authorized RIT Admin &amp; Staff Accounts</h3>
+          <div id="staffListWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: STUDENT DIRECTORY -->
+    <section id="adminStudentsTab" class="tab-panel hidden">
+      <div class="glass-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3 style="margin:0;">Registered RIT Student Directory</h3>
+            <p style="margin:2px 0 0; font-size:0.86rem; color:var(--text-secondary);">Inspect student profiles within your authorized department scope</p>
+          </div>
+          <select id="filterStudentBranch" style="width:auto; min-width:160px;">
+            <option value="ALL">All Branches</option>
+            <option value="CSE">CSE</option>
+            <option value="AI & DS">AI &amp; DS</option>
+            <option value="IT">IT</option>
+            <option value="ECE">ECE</option>
+            <option value="MECH">MECH</option>
+          </select>
+        </div>
+        <div id="adminStudentsWrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RESUME INSPECTION, AI ANALYSIS, ELIGIBILITY & PIPELINE MODAL -->
+  <div id="inspectModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:16px;">
+        <div>
+          <span class="badge badge-violet" id="modalJobLabel">JOB VACANCY</span>
+          <h2 style="margin:6px 0 2px;" id="modalStudentTitle">Candidate Inspection</h2>
+          <div style="font-size:0.86rem; color:var(--text-secondary);" id="modalStudentSub"></div>
+        </div>
+        <button type="button" id="closeModalBtn" class="btn btn-ghost btn-sm">Close &times;</button>
+      </div>
+
+      <div id="modalBodyGrid" class="charts-grid" style="grid-template-columns: 0.9fr 1.1fr; margin-top:0;">
+        <!-- Left: Criteria, Uploaded File, Eligibility & Pipeline Controls -->
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="glass-card" style="padding:16px; background:var(--bg-subtle);">
+            <h4 style="margin:0 0 10px; color:var(--primary);">Eligibility &amp; Smart Match Analysis</h4>
+            <div id="modalChecksList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div id="modalGapTips" style="margin-top:10px; font-size:0.82rem; color:var(--text-secondary);"></div>
+          </div>
+
+          <div id="modalUploadedFileBox" class="glass-card hidden" style="padding:16px; background:#eff6ff; border-color:#bfdbfe;">
+            <h4 style="margin:0 0 8px; color:var(--primary);">Uploaded Resume Document</h4>
+            <div id="modalUploadedFileName" style="font-family:var(--font-mono); font-size:0.82rem; margin-bottom:8px; word-break:break-all;"></div>
+            <div id="modalCoverNote" style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:10px;"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="togglePdfPreviewBtn" class="btn btn-primary btn-sm">Preview PDF Inline</button>
+              <a id="downloadResumeLink" href="#" class="btn btn-ghost btn-sm">Download File</a>
+              <a id="openResumeTabLink" href="#" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Open Tab</a>
+            </div>
+          </div>
+
+          <div id="modalDecisionPanel" class="glass-card" style="padding:16px;">
+            <h4 style="margin:0 0 10px;">Eligibility Verdict &amp; Multi-Stage Pipeline</h4>
+            <div class="form-grid" style="margin-bottom:10px;">
+              <div class="form-field">
+                <label for="modalPipelineSelect">Pipeline Stage</label>
+                <select id="modalPipelineSelect">
+                  <option value="Application Review">Application Review</option>
+                  <option value="Online Assessment">Online Assessment</option>
+                  <option value="Technical Interview">Technical Interview</option>
+                  <option value="HR Round">HR Round</option>
+                  <option value="Offer Issued">Offer Issued</option>
+                  <option value="Closed / Not Selected">Closed / Not Selected</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="modalOfferLpa">Offer LPA (if Offer Issued)</label>
+                <input id="modalOfferLpa" type="number" step="0.1" placeholder="e.g. 26.5" />
+              </div>
+            </div>
+            <div class="form-field" style="margin-bottom:12px;">
+              <label for="modalRemarkInput">Inspection Remark (visible to student)</label>
+              <textarea id="modalRemarkInput" placeholder="e.g. Meets cutoffs; shortlisted for Online Assessment."></textarea>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="markEligibleBtn" class="btn btn-emerald" style="flex:1;">&#10003; Mark Eligible</button>
+              <button type="button" id="markNotEligibleBtn" class="btn btn-rose" style="flex:1;">&#10007; Not Eligible</button>
+              <button type="button" id="savePipelineBtn" class="btn btn-primary btn-sm">Save Stage</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Uploaded PDF Frame / Student Resume Sheet -->
+        <div>
+          <iframe id="modalPdfFrame" class="hidden" title="Uploaded Student Resume PDF" style="width:100%; height:64vh; border-radius:12px; border:1px solid var(--border-mid); background:#ffffff; margin-bottom:12px;"></iframe>
+          <div id="modalResumeSheet" class="resume-sheet" style="max-height:64vh; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast hidden"></div>
+  <script src="/js/turnstile.js"></script>
+  <script src="/js/resumeTemplates.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

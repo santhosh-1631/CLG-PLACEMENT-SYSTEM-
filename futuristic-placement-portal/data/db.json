@@ -1,0 +1,824 @@
+{
+  "settings": {
+    "adminSecret": "RIT-ADMIN-2026",
+    "allowedStudentDomain": "rit.edu"
+  },
+  "collegeStats": {
+    "academicYear": "2025-2026",
+    "collegeName": "RIT",
+    "collegeFullName": "RIT — Training & Placement Cell",
+    "placementPercentage": 94.8,
+    "highestLpa": 48.5,
+    "highestPackageCompany": "NVIDIA Quantum Systems",
+    "averageLpa": 12.6,
+    "medianLpa": 10.4,
+    "totalStudentsPlaced": 318,
+    "totalEligibleStudents": 335,
+    "totalOffers": 386,
+    "companiesVisited": 74,
+    "branchStats": [
+      {
+        "branch": "CSE",
+        "placedPct": 98.2,
+        "avgLpa": 15.8,
+        "highestLpa": 48.5
+      },
+      {
+        "branch": "AI & DS",
+        "placedPct": 96.5,
+        "avgLpa": 14.9,
+        "highestLpa": 42
+      },
+      {
+        "branch": "IT",
+        "placedPct": 95.4,
+        "avgLpa": 13.4,
+        "highestLpa": 36
+      },
+      {
+        "branch": "ECE",
+        "placedPct": 91,
+        "avgLpa": 10.8,
+        "highestLpa": 28.5
+      },
+      {
+        "branch": "MECH",
+        "placedPct": 86.2,
+        "avgLpa": 8.4,
+        "highestLpa": 18
+      }
+    ],
+    "yearlyTrend": [
+      {
+        "year": "2022",
+        "placedPct": 86.4,
+        "avgLpa": 8.2,
+        "highestLpa": 29
+      },
+      {
+        "year": "2023",
+        "placedPct": 89.5,
+        "avgLpa": 9.7,
+        "highestLpa": 36.5
+      },
+      {
+        "year": "2024",
+        "placedPct": 92.1,
+        "avgLpa": 11.1,
+        "highestLpa": 41
+      },
+      {
+        "year": "2025",
+        "placedPct": 94.8,
+        "avgLpa": 12.6,
+        "highestLpa": 48.5
+      }
+    ],
+    "topRecruiters": [
+      "NVIDIA",
+      "Google",
+      "Microsoft",
+      "Atlassian",
+      "Qualcomm",
+      "Amazon",
+      "Adobe",
+      "Databricks",
+      "Goldman Sachs",
+      "Flipkart"
+    ]
+  },
+  "admins": [
+    {
+      "id": "adm-1",
+      "role": "admin",
+      "department": "ALL",
+      "name": "Dr. Elena Vance",
+      "title": "Director of Placements & Corporate Relations — RIT",
+      "email": "admin@rit.edu",
+      "passwordHash": "af2e961bc1f441c5bdb32a5626af3edf:e350c20094f87650f49522f0ed989687e05a1985992fb45e026f041c60875d45c2158bc39db7ba20fd64669b132da54dec28f96aaf2082f2415212e7274919a0",
+      "createdAt": "2026-12-06T07:10:42.095Z"
+    },
+    {
+      "id": "adm-2",
+      "role": "staff",
+      "department": "CSE",
+      "name": "Prof. Vikram Menon",
+      "title": "CSE Placement Staff Coordinator — RIT",
+      "email": "staff@rit.edu",
+      "passwordHash": "70c28a21130040cf10b8f4cafe24f4ce:b790c3e498ba2a52bc68e7fa1ae7af6452059547164826303cddc055236e5b55264d30975a849ecc28c0342e842a54a24d3e802d40f7bd7aff2db993c3449040",
+      "createdAt": "2026-12-06T07:10:42.095Z"
+    }
+  ],
+  "students": [
+    {
+      "id": "stu-1",
+      "name": "Aarav Sharma",
+      "email": "aarav.sharma@rit.edu",
+      "passwordHash": "4b8b823f3459c00b613a0a9ab13036a7:2c6f1091696f5c75b2666aca0799e868376c44701d7b8cf6038d00dffe77d06cc28371026f480162612141e24474b5ada3ba12871c8db02c989d1e31a4c89f04",
+      "rollNumber": "RIT22CSE014",
+      "branch": "CSE",
+      "graduationYear": 2026,
+      "cgpa": 8.92,
+      "backlogs": 0,
+      "verifiedEmail": true,
+      "createdAt": "2026-12-06T07:10:42.095Z",
+      "resume": {
+        "templateId": "sidebar",
+        "accentColor": "#1d4ed8",
+        "headline": "Full-Stack & Distributed Systems Engineer",
+        "phone": "+91 98765 43210",
+        "location": "Bengaluru, India",
+        "linkedin": "linkedin.com/in/aarav-sharma-rit",
+        "github": "github.com/aaravsharma-dev",
+        "summary": "Final-year B.Tech CSE student at RIT specializing in cloud-native microservices, React/TypeScript interfaces, and low-latency Go/Node.js backends.",
+        "skills": [
+          "TypeScript",
+          "Node.js",
+          "React",
+          "PostgreSQL",
+          "Docker",
+          "Kubernetes",
+          "System Design",
+          "DSA"
+        ],
+        "projects": [
+          {
+            "title": "HyperScale Telemetry Mesh",
+            "tech": "Go, Kafka, TimescaleDB, React",
+            "description": "Built an edge telemetry ingestion pipeline handling 45k events/sec with real-time anomaly visualization."
+          },
+          {
+            "title": "ZeroTrust Campus Auth",
+            "tech": "Node.js, WebAuthn, Redis",
+            "description": "Implemented passwordless FIDO2 authentication microservice with sub-15ms token verification."
+          }
+        ],
+        "experience": [
+          {
+            "role": "Software Engineering Intern",
+            "company": "CloudPulse Labs",
+            "duration": "May 2025 - Jul 2025",
+            "highlights": "Reduced API p99 latency by 34% via Redis read-through caching and query indexing."
+          }
+        ],
+        "certifications": [
+          "AWS Certified Developer - Associate",
+          "CKAD (Kubernetes)"
+        ],
+        "achievements": [
+          "ICPC Asia West Regionalist 2025",
+          "Winner - Smart India Hackathon 2024"
+        ],
+        "updatedAt": "2026-12-06T07:10:42.095Z"
+      }
+    },
+    {
+      "id": "stu-2",
+      "name": "Diya Nair",
+      "email": "diya.nair@rit.edu",
+      "passwordHash": "3c0a968c75335b955e0a4d093aaa522a:89fdeb1155f55b6396cd2e75365028e64fdbc62645d2b4234b22949bf7617aa85cda44ddd11d1bec8c977c0b2e801ecfaa42024457512f84675d2e2993561610",
+      "rollNumber": "RIT22AIDS007",
+      "branch": "AI & DS",
+      "graduationYear": 2026,
+      "cgpa": 9.18,
+      "backlogs": 0,
+      "verifiedEmail": true,
+      "createdAt": "2026-12-06T07:10:42.095Z",
+      "resume": {
+        "templateId": "creative",
+        "accentColor": "#0f766e",
+        "headline": "Applied ML & LLM Systems Researcher",
+        "phone": "+91 98201 11420",
+        "location": "Hyderabad, India",
+        "linkedin": "linkedin.com/in/diya-nair-ml",
+        "github": "github.com/diyanair-ai",
+        "summary": "AI & Data Science undergraduate at RIT focused on multimodal transformers, CUDA kernel optimization, and production RAG pipelines.",
+        "skills": [
+          "Python",
+          "PyTorch",
+          "CUDA",
+          "Transformers",
+          "LangGraph",
+          "FastAPI",
+          "SQL",
+          "MLOps"
+        ],
+        "projects": [
+          {
+            "title": "MedVision Multimodal Triage",
+            "tech": "PyTorch, ViT, FastAPI, ONNX",
+            "description": "Quantized vision-language diagnostic assistant achieving 93.4% F1 score at 28ms GPU inference latency."
+          }
+        ],
+        "experience": [
+          {
+            "role": "AI Research Intern",
+            "company": "DeepCore Robotics",
+            "duration": "May 2025 - Aug 2025",
+            "highlights": "Fine-tuned domain-specific retrieval embeddings, lifting top-5 recall by 19%."
+          }
+        ],
+        "certifications": [
+          "NVIDIA Deep Learning Institute Certified",
+          "TensorFlow Developer Certificate"
+        ],
+        "achievements": [
+          "Published Co-Author at IEEE ICDM Workshop 2025",
+          "RIT Dean Merit Scholar (Top 2%)"
+        ],
+        "updatedAt": "2026-12-06T07:10:42.095Z"
+      }
+    },
+    {
+      "id": "stu-3",
+      "name": "Rohan Kulkarni",
+      "email": "rohan.kulkarni@rit.edu",
+      "passwordHash": "e6cfd56f3e06a9f583416f288eaebdb6:4f082060bc1d178cfd2e528d6f0f1a4b8a0741b40409c2d04051ee9d50c84f0609b54e8486b36ec8a4a34601fe7abde73b1e65037bf14251910229232ec7e201",
+      "rollNumber": "RIT22ECE042",
+      "branch": "ECE",
+      "graduationYear": 2026,
+      "cgpa": 7.15,
+      "backlogs": 1,
+      "verifiedEmail": true,
+      "createdAt": "2026-12-06T07:10:42.095Z",
+      "resume": {
+        "templateId": "classic",
+        "accentColor": "#0f172a",
+        "headline": "Embedded Systems & VLSI Verification Enthusiast",
+        "phone": "+91 97412 88901",
+        "location": "Pune, India",
+        "linkedin": "linkedin.com/in/rohan-kulkarni-ece",
+        "github": "github.com/rohank-vlsi",
+        "summary": "Electronics & Communication student at RIT experienced in SystemVerilog, RTOS firmware, and edge IoT sensor networks.",
+        "skills": [
+          "C",
+          "C++",
+          "SystemVerilog",
+          "Embedded Linux",
+          "ARM Cortex-M",
+          "Python"
+        ],
+        "projects": [
+          {
+            "title": "Autonomous Drone Telemetry Node",
+            "tech": "STM32, FreeRTOS, LoRa",
+            "description": "Designed low-power flight telemetry transceiver with 3.2km line-of-sight range."
+          }
+        ],
+        "experience": [],
+        "certifications": [
+          "ARM Accredited Engineer"
+        ],
+        "achievements": [
+          "Finalist - National Robotics Challenge 2025"
+        ],
+        "updatedAt": "2026-12-06T07:10:42.095Z"
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job-1",
+      "company": "NVIDIA Quantum Systems",
+      "title": "AI Systems & Inference Engineer",
+      "packageLpa": 38,
+      "qualification": "B.Tech CSE / AI & DS / IT",
+      "allowedBranches": [
+        "CSE",
+        "AI & DS",
+        "IT"
+      ],
+      "minCgpa": 8.5,
+      "maxBacklogs": 0,
+      "slots": 6,
+      "location": "Bengaluru (Hybrid)",
+      "deadline": "2026-12-28",
+      "requirements": [
+        "Python",
+        "PyTorch",
+        "CUDA",
+        "C++",
+        "Distributed ML",
+        "DSA"
+      ],
+      "description": "Build next-generation GPU-accelerated inference compilers and low-latency neural execution runtimes.",
+      "status": "Open",
+      "companyRelationship": {
+        "partnerSince": 2020,
+        "highestSalaryPick": 48.5,
+        "averageLpaWithCollege": 34.2,
+        "recruitingPercentage": 16.5,
+        "recommendation": "Flagship Deep-Tech Partner at RIT. Prioritize highlighting GPU/CUDA benchmarks, C++ memory efficiency, and published ML inference projects on your resume.",
+        "pastYearsRecords": [
+          {
+            "year": 2023,
+            "hired": 4,
+            "highestLpa": 36.5,
+            "avgLpa": 29
+          },
+          {
+            "year": 2024,
+            "hired": 5,
+            "highestLpa": 41,
+            "avgLpa": 31.8
+          },
+          {
+            "year": 2025,
+            "hired": 6,
+            "highestLpa": 48.5,
+            "avgLpa": 34.2
+          }
+        ]
+      },
+      "createdAt": "2026-12-06T07:10:42.095Z"
+    },
+    {
+      "id": "job-2",
+      "company": "Atlassian Cloud",
+      "title": "Software Development Engineer - I",
+      "packageLpa": 26.5,
+      "qualification": "B.Tech CSE / IT / AI & DS / ECE",
+      "allowedBranches": [
+        "CSE",
+        "IT",
+        "AI & DS",
+        "ECE"
+      ],
+      "minCgpa": 7.8,
+      "maxBacklogs": 0,
+      "slots": 12,
+      "location": "Bengaluru",
+      "deadline": "2026-12-24",
+      "requirements": [
+        "TypeScript",
+        "Node.js",
+        "React",
+        "System Design",
+        "PostgreSQL",
+        "DSA"
+      ],
+      "description": "Architect scalable cloud collaboration microservices serving millions of global engineering teams.",
+      "status": "Open",
+      "companyRelationship": {
+        "partnerSince": 2019,
+        "highestSalaryPick": 34,
+        "averageLpaWithCollege": 24.8,
+        "recruitingPercentage": 22.4,
+        "recommendation": "High-conversion partner for RIT CSE & IT cohorts. Emphasize clean code modularity, concurrency, API latency metrics, and production React/Node projects.",
+        "pastYearsRecords": [
+          {
+            "year": 2023,
+            "hired": 8,
+            "highestLpa": 28,
+            "avgLpa": 21.5
+          },
+          {
+            "year": 2024,
+            "hired": 10,
+            "highestLpa": 31,
+            "avgLpa": 23.4
+          },
+          {
+            "year": 2025,
+            "hired": 11,
+            "highestLpa": 34,
+            "avgLpa": 24.8
+          }
+        ]
+      },
+      "createdAt": "2026-12-06T07:10:42.095Z"
+    },
+    {
+      "id": "job-3",
+      "company": "Qualcomm Silicon Labs",
+      "title": "Embedded & SoC Firmware Engineer",
+      "packageLpa": 19.2,
+      "qualification": "B.Tech ECE / CSE",
+      "allowedBranches": [
+        "ECE",
+        "CSE"
+      ],
+      "minCgpa": 7.5,
+      "maxBacklogs": 0,
+      "slots": 10,
+      "location": "Hyderabad",
+      "deadline": "2027-01-05",
+      "requirements": [
+        "C",
+        "C++",
+        "Embedded Linux",
+        "RTOS",
+        "ARM Architecture"
+      ],
+      "description": "Develop real-time power-aware firmware and hardware bring-up drivers for next-gen Snapdragon SoCs.",
+      "status": "Open",
+      "companyRelationship": {
+        "partnerSince": 2018,
+        "highestSalaryPick": 28.5,
+        "averageLpaWithCollege": 17.6,
+        "recruitingPercentage": 25,
+        "recommendation": "Core Semiconductor Anchor Recruiter at RIT. Prepare pointers, bit manipulation, OS interrupts, RTOS scheduling, and microcontroller project walk-throughs.",
+        "pastYearsRecords": [
+          {
+            "year": 2023,
+            "hired": 9,
+            "highestLpa": 22,
+            "avgLpa": 15.8
+          },
+          {
+            "year": 2024,
+            "hired": 11,
+            "highestLpa": 25,
+            "avgLpa": 16.9
+          },
+          {
+            "year": 2025,
+            "hired": 12,
+            "highestLpa": 28.5,
+            "avgLpa": 17.6
+          }
+        ]
+      },
+      "createdAt": "2026-12-06T07:10:42.095Z"
+    },
+    {
+      "id": "job-4",
+      "company": "Databricks Core",
+      "title": "Data Platform Engineer",
+      "packageLpa": 29,
+      "qualification": "B.Tech CSE / AI & DS / IT",
+      "allowedBranches": [
+        "CSE",
+        "AI & DS",
+        "IT"
+      ],
+      "minCgpa": 8,
+      "maxBacklogs": 0,
+      "slots": 8,
+      "location": "Bengaluru",
+      "deadline": "2027-01-12",
+      "requirements": [
+        "Scala",
+        "Python",
+        "Spark",
+        "Distributed Systems",
+        "SQL",
+        "Kubernetes"
+      ],
+      "description": "Optimize petabyte-scale lakehouse query engines and cloud orchestration control planes.",
+      "status": "Open",
+      "companyRelationship": {
+        "partnerSince": 2022,
+        "highestSalaryPick": 36,
+        "averageLpaWithCollege": 27.5,
+        "recruitingPercentage": 14.2,
+        "recommendation": "Selective Cloud Data Partner. Strong SQL query optimization, distributed consensus, and containerized data pipelines significantly lift interview pass rates.",
+        "pastYearsRecords": [
+          {
+            "year": 2023,
+            "hired": 3,
+            "highestLpa": 30,
+            "avgLpa": 25
+          },
+          {
+            "year": 2024,
+            "hired": 5,
+            "highestLpa": 33.5,
+            "avgLpa": 26.2
+          },
+          {
+            "year": 2025,
+            "hired": 6,
+            "highestLpa": 36,
+            "avgLpa": 27.5
+          }
+        ]
+      },
+      "createdAt": "2026-12-06T07:10:42.095Z"
+    }
+  ],
+  "interviewSlots": [
+    {
+      "id": "slot-1",
+      "jobId": "job-2",
+      "date": "2026-12-26",
+      "timeSlot": "10:00 AM - 10:45 AM",
+      "venue": "RIT Placement Wing — Panel Room A",
+      "capacity": 4,
+      "bookedApplicationIds": [
+        "app-1"
+      ]
+    },
+    {
+      "id": "slot-2",
+      "jobId": "job-2",
+      "date": "2026-12-26",
+      "timeSlot": "11:30 AM - 12:15 PM",
+      "venue": "RIT Placement Wing — Panel Room B",
+      "capacity": 4,
+      "bookedApplicationIds": []
+    },
+    {
+      "id": "slot-3",
+      "jobId": "job-1",
+      "date": "2026-12-29",
+      "timeSlot": "02:00 PM - 02:45 PM",
+      "venue": "NVIDIA Virtual Assessment Room #1",
+      "capacity": 3,
+      "bookedApplicationIds": []
+    }
+  ],
+  "applications": [
+    {
+      "id": "app-1",
+      "jobId": "job-2",
+      "studentId": "stu-1",
+      "eligibility": "Eligible",
+      "pipelineStage": "Technical Interview",
+      "offerLpa": null,
+      "bookedSlotId": "slot-1",
+      "adminRemark": "Strong distributed systems projects, 8.92 CGPA, zero backlogs, and full tech stack alignment.",
+      "coverNote": "Looking forward to contributing to Atlassian Cloud backend services.",
+      "inspectedBy": "Dr. Elena Vance",
+      "inspectedAt": "2026-12-06T07:10:42.095Z",
+      "appliedAt": "2026-12-06T07:10:42.095Z",
+      "resumeSnapshot": {
+        "studentId": "stu-1",
+        "name": "Aarav Sharma",
+        "email": "aarav.sharma@rit.edu",
+        "rollNumber": "RIT22CSE014",
+        "branch": "CSE",
+        "graduationYear": 2026,
+        "cgpa": 8.92,
+        "backlogs": 0,
+        "templateId": "sidebar",
+        "accentColor": "#1d4ed8",
+        "headline": "Full-Stack & Distributed Systems Engineer",
+        "phone": "+91 98765 43210",
+        "location": "Bengaluru, India",
+        "linkedin": "linkedin.com/in/aarav-sharma-rit",
+        "github": "github.com/aaravsharma-dev",
+        "summary": "Final-year B.Tech CSE student at RIT specializing in cloud-native microservices, React/TypeScript interfaces, and low-latency Go/Node.js backends.",
+        "skills": [
+          "TypeScript",
+          "Node.js",
+          "React",
+          "PostgreSQL",
+          "Docker",
+          "Kubernetes",
+          "System Design",
+          "DSA"
+        ],
+        "projects": [
+          {
+            "title": "HyperScale Telemetry Mesh",
+            "tech": "Go, Kafka, TimescaleDB, React",
+            "description": "Built an edge telemetry ingestion pipeline handling 45k events/sec with real-time anomaly visualization."
+          },
+          {
+            "title": "ZeroTrust Campus Auth",
+            "tech": "Node.js, WebAuthn, Redis",
+            "description": "Implemented passwordless FIDO2 authentication microservice with sub-15ms token verification."
+          }
+        ],
+        "experience": [
+          {
+            "role": "Software Engineering Intern",
+            "company": "CloudPulse Labs",
+            "duration": "May 2025 - Jul 2025",
+            "highlights": "Reduced API p99 latency by 34% via Redis read-through caching and query indexing."
+          }
+        ],
+        "certifications": [
+          "AWS Certified Developer - Associate",
+          "CKAD (Kubernetes)"
+        ],
+        "achievements": [
+          "ICPC Asia West Regionalist 2025",
+          "Winner - Smart India Hackathon 2024"
+        ],
+        "updatedAt": "2026-12-06T07:10:42.095Z"
+      },
+      "uploadedResume": {
+        "fileName": "Aarav_Sharma_Resume_job-2.pdf",
+        "mimeType": "application/pdf",
+        "sizeBytes": 1220,
+        "dataUrl": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzNDggPj4Kc3RyZWFtCkJUCi9GMSAxNCBUZgo1MCA3NDAgVGQKKFJJVCBDQU1QVVMgUExBQ0VNRU5UIFJFU1VNRSkgVGoKL0YxIDExIFRmCjAgLTI4IFRkCihDYW5kaWRhdGU6IEFhcmF2IFNoYXJtYSBcKFJJVDIyQ1NFMDE0XCkpIFRqCjAgLTIwIFRkCihEZXBhcnRtZW50OiBCLlRlY2ggQ1NFICB8ICBDR1BBOiA4LjkyKSBUagowIC0yMCBUZAooQ29yZSBTa2lsbHM6IFR5cGVTY3JpcHQsIE5vZGUuanMsIFJlYWN0LCBQb3N0Z3JlU1FMLCBEb2NrZXIsIEt1YmVybmV0ZXMsIFN5c3RlbSBEZXNpZ24sIERTQSkgVGoKMCAtMjAgVGQKKFZlcmlmaWVkIGZvciBSSVQgVHJhaW5pbmcgJiBQbGFjZW1lbnQgQ2VsbCBJbnNwZWN0aW9uKSBUagpFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDY0MCAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjcxMAolJUVPRg==",
+        "uploadedAt": "2026-12-06T07:10:42.095Z"
+      },
+      "resumeAnalysis": {
+        "overallScore": 100,
+        "skillMatchPct": 100,
+        "matchedRequirements": [
+          "TypeScript",
+          "Node.js",
+          "React",
+          "System Design",
+          "PostgreSQL",
+          "DSA"
+        ],
+        "missingRequirements": [],
+        "cgpaOk": true,
+        "backlogsOk": true,
+        "branchOk": true,
+        "tips": [
+          "Strong alignment! Your resume and academic profile match the core role requirements."
+        ]
+      }
+    },
+    {
+      "id": "app-2",
+      "jobId": "job-1",
+      "studentId": "stu-2",
+      "eligibility": "Pending Inspection",
+      "pipelineStage": "Application Review",
+      "offerLpa": null,
+      "bookedSlotId": null,
+      "adminRemark": "",
+      "coverNote": "Attached updated ML research CV tailored for CUDA inference systems.",
+      "inspectedBy": null,
+      "inspectedAt": null,
+      "appliedAt": "2026-12-06T07:10:42.095Z",
+      "resumeSnapshot": {
+        "studentId": "stu-2",
+        "name": "Diya Nair",
+        "email": "diya.nair@rit.edu",
+        "rollNumber": "RIT22AIDS007",
+        "branch": "AI & DS",
+        "graduationYear": 2026,
+        "cgpa": 9.18,
+        "backlogs": 0,
+        "templateId": "creative",
+        "accentColor": "#0f766e",
+        "headline": "Applied ML & LLM Systems Researcher",
+        "phone": "+91 98201 11420",
+        "location": "Hyderabad, India",
+        "linkedin": "linkedin.com/in/diya-nair-ml",
+        "github": "github.com/diyanair-ai",
+        "summary": "AI & Data Science undergraduate at RIT focused on multimodal transformers, CUDA kernel optimization, and production RAG pipelines.",
+        "skills": [
+          "Python",
+          "PyTorch",
+          "CUDA",
+          "Transformers",
+          "LangGraph",
+          "FastAPI",
+          "SQL",
+          "MLOps"
+        ],
+        "projects": [
+          {
+            "title": "MedVision Multimodal Triage",
+            "tech": "PyTorch, ViT, FastAPI, ONNX",
+            "description": "Quantized vision-language diagnostic assistant achieving 93.4% F1 score at 28ms GPU inference latency."
+          }
+        ],
+        "experience": [
+          {
+            "role": "AI Research Intern",
+            "company": "DeepCore Robotics",
+            "duration": "May 2025 - Aug 2025",
+            "highlights": "Fine-tuned domain-specific retrieval embeddings, lifting top-5 recall by 19%."
+          }
+        ],
+        "certifications": [
+          "NVIDIA Deep Learning Institute Certified",
+          "TensorFlow Developer Certificate"
+        ],
+        "achievements": [
+          "Published Co-Author at IEEE ICDM Workshop 2025",
+          "RIT Dean Merit Scholar (Top 2%)"
+        ],
+        "updatedAt": "2026-12-06T07:10:42.095Z"
+      },
+      "uploadedResume": {
+        "fileName": "Diya_Nair_Resume_job-1.pdf",
+        "mimeType": "application/pdf",
+        "sizeBytes": 1208,
+        "dataUrl": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzMzkgPj4Kc3RyZWFtCkJUCi9GMSAxNCBUZgo1MCA3NDAgVGQKKFJJVCBDQU1QVVMgUExBQ0VNRU5UIFJFU1VNRSkgVGoKL0YxIDExIFRmCjAgLTI4IFRkCihDYW5kaWRhdGU6IERpeWEgTmFpciBcKFJJVDIyQUlEUzAwN1wpKSBUagowIC0yMCBUZAooRGVwYXJ0bWVudDogQi5UZWNoIEFJICYgRFMgIHwgIENHUEE6IDkuMTgpIFRqCjAgLTIwIFRkCihDb3JlIFNraWxsczogUHl0aG9uLCBQeVRvcmNoLCBDVURBLCBUcmFuc2Zvcm1lcnMsIExhbmdHcmFwaCwgRmFzdEFQSSwgU1FMLCBNTE9wcykgVGoKMCAtMjAgVGQKKFZlcmlmaWVkIGZvciBSSVQgVHJhaW5pbmcgJiBQbGFjZW1lbnQgQ2VsbCBJbnNwZWN0aW9uKSBUagpFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDYzMSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjcwMQolJUVPRg==",
+        "uploadedAt": "2026-12-06T07:10:42.095Z"
+      },
+      "resumeAnalysis": {
+        "overallScore": 70,
+        "skillMatchPct": 50,
+        "matchedRequirements": [
+          "Python",
+          "PyTorch",
+          "CUDA"
+        ],
+        "missingRequirements": [
+          "C++",
+          "Distributed ML",
+          "DSA"
+        ],
+        "cgpaOk": true,
+        "backlogsOk": true,
+        "branchOk": true,
+        "tips": [
+          "Add measurable projects or experience demonstrating: C++, Distributed ML, DSA."
+        ]
+      }
+    },
+    {
+      "id": "app-3",
+      "jobId": "job-3",
+      "studentId": "stu-3",
+      "eligibility": "Not Eligible",
+      "pipelineStage": "Closed / Not Selected",
+      "offerLpa": null,
+      "bookedSlotId": null,
+      "adminRemark": "Currently has 1 active backlog and CGPA 7.15 is below the 7.50 minimum cutoff.",
+      "coverNote": "Interested in embedded RTOS systems role.",
+      "inspectedBy": "Dr. Elena Vance",
+      "inspectedAt": "2026-12-06T07:10:42.095Z",
+      "appliedAt": "2026-12-06T07:10:42.095Z",
+      "resumeSnapshot": {
+        "studentId": "stu-3",
+        "name": "Rohan Kulkarni",
+        "email": "rohan.kulkarni@rit.edu",
+        "rollNumber": "RIT22ECE042",
+        "branch": "ECE",
+        "graduationYear": 2026,
+        "cgpa": 7.15,
+        "backlogs": 1,
+        "templateId": "classic",
+        "accentColor": "#0f172a",
+        "headline": "Embedded Systems & VLSI Verification Enthusiast",
+        "phone": "+91 97412 88901",
+        "location": "Pune, India",
+        "linkedin": "linkedin.com/in/rohan-kulkarni-ece",
+        "github": "github.com/rohank-vlsi",
+        "summary": "Electronics & Communication student at RIT experienced in SystemVerilog, RTOS firmware, and edge IoT sensor networks.",
+        "skills": [
+          "C",
+          "C++",
+          "SystemVerilog",
+          "Embedded Linux",
+          "ARM Cortex-M",
+          "Python"
+        ],
+        "projects": [
+          {
+            "title": "Autonomous Drone Telemetry Node",
+            "tech": "STM32, FreeRTOS, LoRa",
+            "description": "Designed low-power flight telemetry transceiver with 3.2km line-of-sight range."
+          }
+        ],
+        "experience": [],
+        "certifications": [
+          "ARM Accredited Engineer"
+        ],
+        "achievements": [
+          "Finalist - National Robotics Challenge 2025"
+        ],
+        "updatedAt": "2026-12-06T07:10:42.095Z"
+      },
+      "uploadedResume": {
+        "fileName": "Rohan_Kulkarni_Resume_job-3.pdf",
+        "mimeType": "application/pdf",
+        "sizeBytes": 1196,
+        "dataUrl": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzMzEgPj4Kc3RyZWFtCkJUCi9GMSAxNCBUZgo1MCA3NDAgVGQKKFJJVCBDQU1QVVMgUExBQ0VNRU5UIFJFU1VNRSkgVGoKL0YxIDExIFRmCjAgLTI4IFRkCihDYW5kaWRhdGU6IFJvaGFuIEt1bGthcm5pIFwoUklUMjJFQ0UwNDJcKSkgVGoKMCAtMjAgVGQKKERlcGFydG1lbnQ6IEIuVGVjaCBFQ0UgIHwgIENHUEE6IDcuMTUpIFRqCjAgLTIwIFRkCihDb3JlIFNraWxsczogQywgQysrLCBTeXN0ZW1WZXJpbG9nLCBFbWJlZGRlZCBMaW51eCwgQVJNIENvcnRleC1NLCBQeXRob24pIFRqCjAgLTIwIFRkCihWZXJpZmllZCBmb3IgUklUIFRyYWluaW5nICYgUGxhY2VtZW50IENlbGwgSW5zcGVjdGlvbikgVGoKRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSA+PgplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAowMDAwMDAwMjQxIDAwMDAwIG4gCjAwMDAwMDA2MjMgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo2OTMKJSVFT0Y=",
+        "uploadedAt": "2026-12-06T07:10:42.095Z"
+      },
+      "resumeAnalysis": {
+        "overallScore": 63,
+        "skillMatchPct": 80,
+        "matchedRequirements": [
+          "C",
+          "C++",
+          "Embedded Linux",
+          "RTOS"
+        ],
+        "missingRequirements": [
+          "ARM Architecture"
+        ],
+        "cgpaOk": false,
+        "backlogsOk": false,
+        "branchOk": true,
+        "tips": [
+          "Add measurable projects or experience demonstrating: ARM Architecture.",
+          "Current CGPA (7.15) is below this role's minimum cutoff (7.5).",
+          "Active backlogs (1) exceed maximum allowed (0)."
+        ]
+      }
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud-1",
+      "timestamp": "2026-12-06T07:10:42.095Z",
+      "actorName": "Dr. Elena Vance",
+      "actorRole": "admin",
+      "action": "SYSTEM_INITIALIZED",
+      "details": "RIT Placement Portal initialized with 4 active drives and AY 2025-2026 placement telemetry."
+    },
+    {
+      "id": "aud-2",
+      "timestamp": "2026-12-06T07:10:42.095Z",
+      "actorName": "Dr. Elena Vance",
+      "actorRole": "admin",
+      "action": "ELIGIBILITY_DECIDED",
+      "details": "Marked Aarav Sharma (RIT22CSE014) Eligible for Atlassian Cloud - SDE I."
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal // RIT Placement Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="hud-nav">
+    <div class="container hud-nav-inner">
+      <a href="/" class="brand">
+        <div class="brand-mark">RIT</div>
+        <div class="brand-text">
+          <strong>RIT PLACEMENT PORTAL</strong>
+          <span>STUDENT CAREER &amp; RESUME WORKSPACE</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="btn btn-nav-ghost btn-sm">&larr; RIT Home</a>
+        <button id="freshStudentSwitchBtn" type="button" class="btn btn-nav-ghost btn-sm">Student Login</button>
+        <div id="studentSessionBar" class="hidden" style="display:flex; align-items:center; gap:10px;">
+          <span class="status-pill"><span class="status-dot"></span> <span id="navStudentName">Student</span></span>
+          <button id="studentLogoutBtn" class="btn btn-rose btn-sm" type="button">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- STUDENT AUTH VIEW -->
+  <section id="studentAuthView" class="auth-wrapper">
+    <div class="glass-card glass-card-highlight auth-card reveal">
+      <span class="badge badge-cyan" style="margin-bottom:10px;">RIT STUDENT SESSION</span>
+      <h2 style="margin:0 0 6px;">RIT Student Login</h2>
+      <p style="margin:0 0 18px; color:var(--text-secondary); font-size:0.9rem;">
+        Sign in with your verified <code>@rit.edu</code> email. Previous student sessions are cleared on login switch.
+      </p>
+
+      <div id="authAlert" class="alert alert-error hidden"></div>
+      <div id="authSuccess" class="alert alert-success hidden"></div>
+
+      <div class="auth-tabs">
+        <button id="tabShowLogin" class="auth-tab active" type="button">Sign In</button>
+        <button id="tabShowRegister" class="auth-tab" type="button">Verify &amp; Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="studentLoginForm">
+        <div class="form-field" style="margin-bottom:12px;">
+          <label for="stuLoginEmail">RIT Student Email</label>
+          <input id="stuLoginEmail" type="email" required placeholder="aarav.sharma@rit.edu" />
+        </div>
+        <div class="form-field" style="margin-bottom:16px;">
+          <label for="stuLoginPassword">Password</label>
+          <input id="stuLoginPassword" type="password" required placeholder="••••••••" />
+        </div>
+        <div class="turnstile-box">
+          <div class="turnstile-caption">
+            <span>HUMAN VERIFICATION (CLOUDFLARE TURNSTILE)</span>
+            <span id="stuLoginTurnstileStatus">Loading...</span>
+          </div>
+          <div id="stuLoginTurnstileWidget"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Student Portal &rarr;</button>
+
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-light);">
+          <div style="font-size:0.74rem; font-family:var(--font-mono); color:var(--text-muted); margin-bottom:8px;">QUICK DEMO ACCOUNTS (Password: student123)</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost btn-sm demo-stu-btn" data-email="aarav.sharma@rit.edu">Aarav (CSE, 8.92)</button>
+            <button type="button" class="btn btn-ghost btn-sm demo-stu-btn" data-email="diya.nair@rit.edu">Diya (AI &amp; DS, 9.18)</button>
+            <button type="button" class="btn btn-ghost btn-sm demo-stu-btn" data-email="rohan.kulkarni@rit.edu">Rohan (ECE, 7.15)</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Register Form with @rit.edu + OTP Verification -->
+      <form id="studentRegisterForm" class="hidden">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="regName">Full Name</label>
+            <input id="regName" required placeholder="e.g. Meera Iyer" />
+          </div>
+          <div class="form-field">
+            <label for="regRoll">RIT Roll Number</label>
+            <input id="regRoll" required placeholder="RIT22CSE088" />
+          </div>
+          <div class="form-field">
+            <label for="regBranch">Branch / Qualification</label>
+            <select id="regBranch">
+              <option value="CSE">CSE</option>
+              <option value="AI & DS">AI &amp; DS</option>
+              <option value="IT">IT</option>
+              <option value="ECE">ECE</option>
+              <option value="MECH">MECH</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="regCgpa">Current CGPA</label>
+            <input id="regCgpa" type="number" step="0.01" min="0" max="10" value="8.40" required />
+          </div>
+          <div class="form-field">
+            <label for="regBacklogs">Active Backlogs</label>
+            <input id="regBacklogs" type="number" min="0" max="20" value="0" required />
+          </div>
+          <div class="form-field">
+            <label for="regGradYear">Graduation Year</label>
+            <input id="regGradYear" type="number" value="2026" required />
+          </div>
+          <div class="form-field full">
+            <label for="regEmail">Official RIT Email (@rit.edu only)</label>
+            <div style="display:flex; gap:8px;">
+              <input id="regEmail" type="email" required placeholder="meera.iyer@rit.edu" style="flex:1;" />
+              <button type="button" id="sendOtpBtn" class="btn btn-ghost btn-sm" style="white-space:nowrap;">Send OTP</button>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="regOtp">6-Digit OTP Code</label>
+            <input id="regOtp" required maxlength="6" placeholder="123456" />
+          </div>
+          <div class="form-field">
+            <label for="regPassword">Create Password (min 4 chars)</label>
+            <input id="regPassword" type="password" minlength="4" required placeholder="Password" />
+          </div>
+        </div>
+        <div class="turnstile-box">
+          <div class="turnstile-caption">
+            <span>HUMAN VERIFICATION (CLOUDFLARE TURNSTILE)</span>
+            <span id="stuRegTurnstileStatus">Loading...</span>
+          </div>
+          <div id="stuRegTurnstileWidget"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">Verify OTP &amp; Create Account &rarr;</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- STUDENT DASHBOARD VIEW -->
+  <main id="studentDashboard" class="container section hidden">
+    <div class="glass-card glass-card-highlight" style="margin-bottom:22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+      <div>
+        <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--primary); font-weight:600;" id="stuHeaderMeta">RIT ROLL NO // BRANCH</div>
+        <h2 style="margin:4px 0 2px;" id="stuHeaderName">Student Name</h2>
+        <div style="font-size:0.88rem; color:var(--text-secondary);" id="stuHeaderStats">CGPA -- &bull; Backlogs --</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div class="badge badge-cyan" id="stuAppSummaryBadge">0 Applications</div>
+        <div class="badge badge-emerald" id="stuEligibleBadge">0 Eligible</div>
+      </div>
+    </div>
+
+    <div class="portal-tabs">
+      <button class="portal-tab-btn active" data-tab="jobsTab" type="button">1. Job Vacancies &amp; Apply</button>
+      <button class="portal-tab-btn" data-tab="resumeTab" type="button">2. Resume Forge &amp; PDF Builder</button>
+      <button class="portal-tab-btn" data-tab="appsTab" type="button">3. Pipeline Status &amp; Interview Slots</button>
+    </div>
+
+    <!-- TAB 1: INSPECT JOB VACANCIES -->
+    <section id="jobsTab" class="tab-panel">
+      <div class="glass-card" style="margin-bottom:18px; display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+        <div style="flex:1; min-width:240px;">
+          <input id="jobSearchInput" type="search" placeholder="Search by company, role, skill, or qualification (e.g. Python, NVIDIA, CSE)..." />
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0;">
+          <input id="onlyMatchingToggle" type="checkbox" style="width:auto;" />
+          <span>Show only jobs matching my CGPA &amp; Branch</span>
+        </label>
+      </div>
+      <div id="studentJobsGrid" class="jobs-grid"></div>
+    </section>
+
+    <!-- TAB 2: PRODUCE & EXPORT RESUME -->
+    <section id="resumeTab" class="tab-panel hidden">
+      <div class="resume-split">
+        <form id="resumeForm" class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <div>
+              <h3 style="margin:0;">RIT Colored Resume Studio</h3>
+              <p style="margin:2px 0 0; font-size:0.84rem; color:var(--text-secondary);">Choose a designer template, pick your color theme, and export PDF</p>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+          </div>
+
+          <!-- Strength Meter -->
+          <div class="strength-meter-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem;">
+              <strong>ATS Resume Strength</strong>
+              <span id="strengthScoreLabel" class="badge badge-cyan">0%</span>
+            </div>
+            <div class="strength-bar-track">
+              <div id="strengthBarFill" class="strength-bar-fill" style="width:0%;"></div>
+            </div>
+            <div id="strengthTipText" style="font-size:0.78rem; color:var(--text-secondary);">Fill in skills and projects to maximize your score.</div>
+          </div>
+
+          <!-- Template Selector & Accent Color -->
+          <div style="margin-bottom:14px;">
+            <label style="display:block; margin-bottom:6px;">Select Designer Resume Template</label>
+            <div class="template-picker-grid" id="templatePickerGrid">
+              <button type="button" class="template-option selected" data-tpl="sidebar">
+                Modern Split Sidebar
+                <span>Colored left column + main body</span>
+              </button>
+              <button type="button" class="template-option" data-tpl="classic">
+                Executive Classic
+                <span>Bold header banner + editorial flow</span>
+              </button>
+              <button type="button" class="template-option" data-tpl="minimal">
+                Tech Minimalist
+                <span>Clean left bar + crisp grid</span>
+              </button>
+              <button type="button" class="template-option" data-tpl="creative">
+                Creative Timeline
+                <span>Top color bar + timeline accents</span>
+              </button>
+            </div>
+
+            <label style="display:block; margin-bottom:6px;">Resume Accent Color</label>
+            <div class="color-swatch-row">
+              <button type="button" class="color-swatch selected" data-color="#1d4ed8" style="background:#1d4ed8;" title="Royal Cobalt"></button>
+              <button type="button" class="color-swatch" data-color="#0f766e" style="background:#0f766e;" title="Emerald Teal"></button>
+              <button type="button" class="color-swatch" data-color="#0f172a" style="background:#0f172a;" title="Executive Navy"></button>
+              <button type="button" class="color-swatch" data-color="#4338ca" style="background:#4338ca;" title="Indigo"></button>
+              <button type="button" class="color-swatch" data-color="#9f1239" style="background:#9f1239;" title="Burgundy"></button>
+              <input id="customAccentColor" type="color" value="#1d4ed8" style="width:42px; height:30px; padding:2px; cursor:pointer;" title="Custom Accent Color" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="rName">Full Name</label>
+              <input id="rName" required />
+            </div>
+            <div class="form-field">
+              <label for="rRoll">RIT Roll Number</label>
+              <input id="rRoll" required />
+            </div>
+            <div class="form-field">
+              <label for="rBranch">Branch / Degree</label>
+              <select id="rBranch">
+                <option value="CSE">CSE</option>
+                <option value="AI & DS">AI &amp; DS</option>
+                <option value="IT">IT</option>
+                <option value="ECE">ECE</option>
+                <option value="MECH">MECH</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="rCgpa">CGPA (0 - 10)</label>
+              <input id="rCgpa" type="number" step="0.01" min="0" max="10" required />
+            </div>
+            <div class="form-field">
+              <label for="rBacklogs">Active Backlogs</label>
+              <input id="rBacklogs" type="number" min="0" max="20" required />
+            </div>
+            <div class="form-field">
+              <label for="rGradYear">Graduation Year</label>
+              <input id="rGradYear" type="number" required />
+            </div>
+            <div class="form-field full">
+              <label for="rHeadline">Target Role / Headline</label>
+              <input id="rHeadline" placeholder="e.g. Full-Stack & Distributed Systems Engineer" />
+            </div>
+            <div class="form-field">
+              <label for="rPhone">Phone</label>
+              <input id="rPhone" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-field">
+              <label for="rLocation">Location</label>
+              <input id="rLocation" placeholder="Bengaluru, India" />
+            </div>
+            <div class="form-field">
+              <label for="rGithub">GitHub URL</label>
+              <input id="rGithub" placeholder="github.com/username" />
+            </div>
+            <div class="form-field">
+              <label for="rLinkedin">LinkedIn URL</label>
+              <input id="rLinkedin" placeholder="linkedin.com/in/username" />
+            </div>
+            <div class="form-field full">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label for="rSummary">Professional Summary</label>
+                <button type="button" id="polishSummaryBtn" class="btn btn-ghost btn-sm" style="padding:3px 9px; font-size:0.75rem;">Auto-Craft Impact Summary</button>
+              </div>
+              <textarea id="rSummary" placeholder="Concise summary of strengths, domain focus, and engineering impact..."></textarea>
+            </div>
+            <div class="form-field full">
+              <label for="rSkills">Technical Skills (comma-separated)</label>
+              <input id="rSkills" placeholder="TypeScript, Node.js, React, Python, System Design, SQL" />
+            </div>
+            <div class="form-field full">
+              <label for="rCerts">Certifications (comma-separated)</label>
+              <input id="rCerts" placeholder="AWS Developer Associate, CKAD" />
+            </div>
+            <div class="form-field full">
+              <label for="rAchievements">Achievements &amp; Hackathons (comma-separated)</label>
+              <input id="rAchievements" placeholder="SIH 2025 Winner, ICPC Regionalist" />
+            </div>
+          </div>
+
+          <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border-light);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong>Key Projects</strong>
+              <button type="button" id="addProjectBtn" class="btn btn-ghost btn-sm">+ Add Project</button>
+            </div>
+            <div id="projectsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border-light);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong>Internships &amp; Experience</strong>
+              <button type="button" id="addExpBtn" class="btn btn-ghost btn-sm">+ Add Experience</button>
+            </div>
+            <div id="expList" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">Save Resume Profile</button>
+            <button type="button" id="printResumeBtn" class="btn btn-ghost">Export / Print PDF</button>
+          </div>
+        </form>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="badge badge-cyan">LIVE RESUME PREVIEW</span>
+            <button type="button" id="printResumeBtnTop" class="btn btn-ghost btn-sm">Print PDF</button>
+          </div>
+          <div id="resumePreviewSheet" class="resume-sheet"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PIPELINE TRACKER & INTERVIEW SLOTS -->
+    <section id="appsTab" class="tab-panel hidden">
+      <div class="glass-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3 style="margin:0;">My Applications, Pipeline Stages &amp; Interview Slots</h3>
+            <p style="margin:2px 0 0; font-size:0.86rem; color:var(--text-secondary);">Track eligibility verdicts, multi-stage rounds, and book available interview slots once marked Eligible.</p>
+          </div>
+          <button type="button" id="refreshAppsBtn" class="btn btn-ghost btn-sm">Refresh Status</button>
+        </div>
+        <div id="studentAppsContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- APPLY MODAL: COMPANY-COLLEGE RELATIONSHIP + AI RESUME ANALYZER + MANDATORY UPLOAD -->
+  <div id="applyUploadModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel" style="max-width:860px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px;">
+        <div>
+          <span class="badge badge-cyan">JOB APPLICATION &amp; COMPANY INSIGHTS</span>
+          <h2 style="margin:6px 0 2px;" id="applyModalJobTitle">Submit Resume for Job</h2>
+          <div style="font-size:0.86rem; color:var(--text-secondary);" id="applyModalJobSub"></div>
+        </div>
+        <button type="button" id="closeApplyModalBtn" class="btn btn-ghost btn-sm">Close &times;</button>
+      </div>
+
+      <!-- Company - RIT Relationship & Past Years Records -->
+      <div id="companyRelContainer" class="company-rel-panel" style="margin-bottom:16px;"></div>
+
+      <div id="applyModalAlert" class="alert alert-error hidden"></div>
+
+      <div class="charts-grid" style="grid-template-columns: 1fr 0.95fr; margin-top:0;">
+        <form id="applyUploadForm">
+          <div class="upload-dropzone" style="margin-bottom:14px;">
+            <label for="applyResumeFile" style="display:block; color:var(--navy); margin-bottom:6px; cursor:pointer;">
+              Upload Your Resume File Every Submission (.pdf, .doc, .docx — Max 2.5 MB)
+            </label>
+            <input id="applyResumeFile" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required />
+            <div id="applySelectedFileInfo" style="margin-top:8px; font-family:var(--font-mono); font-size:0.78rem; color:var(--primary); font-weight:600;">
+              No file chosen yet — upload required
+            </div>
+          </div>
+
+          <div class="form-field" style="margin-bottom:16px;">
+            <label for="applyCoverNote">Short Note for RIT Placement Cell (Optional)</label>
+            <textarea id="applyCoverNote" placeholder="e.g. Tailored resume highlighting relevant projects for this role..."></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; justify-content:flex-end;">
+            <button type="button" id="cancelApplyModalBtn" class="btn btn-ghost">Cancel</button>
+            <button type="submit" id="confirmApplySubmitBtn" class="btn btn-primary">Upload &amp; Submit Resume &rarr;</button>
+          </div>
+        </form>
+
+        <!-- AI Resume-to-JD Analyzer Box -->
+        <div class="glass-card" style="padding:16px; background:var(--bg-subtle);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="color:var(--navy);">Smart Resume Match Analyzer</strong>
+            <span id="analyzerScoreBadge" class="badge badge-cyan">--% Match</span>
+          </div>
+          <div id="analyzerResultBody" style="font-size:0.84rem; color:var(--text-secondary);">
+            Analyzing your profile against job requirements...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast hidden"></div>
+  <script src="/js/turnstile.js"></script>
+  <script src="/js/resumeTemplates.js"></script>
+  <script src="/js/student.js"></script>
+</body>
+</html>
